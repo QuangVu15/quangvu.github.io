@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quang Vu — Sales Ops & Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & tokens ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0D1117;
+      --surface:  #161B22;
+      --border:   #21262D;
+      --accent:   #3B82F6;
+      --accent2:  #60A5FA;
+      --green:    #22C55E;
+      --text:     #E6EDF3;
+      --muted:    #8B949E;
+      --mono:     'DM Mono', monospace;
+      --sans:     'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ──────────────────────────────────────────── */
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Navigation ──────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--mono); font-size: 13px; color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--accent2); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ── Hero ────────────────────────────────────────────── */
+    .hero {
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 12px;
+      color: var(--green); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: inline-block;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 600; line-height: 1.15;
+      letter-spacing: -0.02em; margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--accent2);
+    }
+    .hero-sub {
+      font-size: 16px; color: var(--muted);
+      max-width: 520px; line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .hero-links {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 18px; border-radius: 6px;
+      font-size: 13.5px; font-weight: 500;
+      transition: all 0.2s; cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: #2563EB; text-decoration: none; }
+    .btn-ghost {
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); text-decoration: none; }
+
+    /* ── Stats bar ───────────────────────────────────────── */
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; margin: 48px 0 0;
+    }
+    .stat {
+      background: var(--surface);
+      padding: 20px 24px;
+    }
+    .stat-num {
+      font-family: var(--mono); font-size: 24px;
+      font-weight: 500; color: var(--text);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--accent2); }
+    .stat-label {
+      font-size: 12px; color: var(--muted);
+      margin-top: 4px; letter-spacing: 0.02em;
+    }
+
+    /* ── Section shared ──────────────────────────────────── */
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--muted); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 28px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--border);
+    }
+
+    /* ── About ───────────────────────────────────────────── */
+    .about-text {
+      font-size: 15.5px; color: var(--muted);
+      line-height: 1.8; max-width: 640px;
+    }
+    .about-text strong { color: var(--text); font-weight: 500; }
+
+    /* ── Experience ──────────────────────────────────────── */
+    .exp-list { display: flex; flex-direction: column; gap: 2px; }
+
+    .exp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .exp-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px; align-items: start;
+      padding: 20px 24px 16px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .exp-header:hover { background: rgba(255,255,255,0.02); }
+    .exp-role {
+      font-size: 15px; font-weight: 500; color: var(--text);
+      margin-bottom: 3px;
+    }
+    .exp-company {
+      font-size: 13px; color: var(--muted);
+    }
+    .exp-period {
+      font-family: var(--mono); font-size: 11.5px;
+      color: var(--muted); white-space: nowrap;
+      padding-top: 2px;
+    }
+    .exp-body {
+      padding: 0 24px 20px;
+      display: none;
+    }
+    .exp-body.open { display: block; }
+    .exp-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      font-family: var(--mono); font-size: 11px;
+      background: rgba(59,130,246,0.1);
+      color: var(--accent2); border: 1px solid rgba(59,130,246,0.2);
+      padding: 3px 9px; border-radius: 4px;
+    }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      font-size: 13.5px; color: var(--muted);
+      line-height: 1.65; padding: 4px 0;
+      padding-left: 14px; position: relative;
+    }
+    .exp-bullets li::before {
+      content: '—'; position: absolute; left: 0;
+      color: var(--border);
+    }
+
+    /* ── Skills ──────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 18px 20px;
+      transition: border-color 0.2s;
+    }
+    .skill-card:hover { border-color: rgba(59,130,246,0.4); }
+    .skill-card-title {
+      font-size: 12px; font-weight: 600;
+      color: var(--accent2); letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .skill-list {
+      list-style: none; display: flex;
+      flex-direction: column; gap: 5px;
+    }
+    .skill-list li {
+      font-size: 13px; color: var(--muted);
+    }
+    .skill-wip {
+      font-family: var(--mono); font-size: 10px;
+      background: rgba(34,197,94,0.1); color: var(--green);
+      border: 1px solid rgba(34,197,94,0.2);
+      padding: 2px 7px; border-radius: 3px;
+      margin-left: 6px; vertical-align: middle;
+    }
+
+    /* ── Contact ─────────────────────────────────────────── */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 36px 40px;
+      display: flex; flex-direction: column;
+      align-items: flex-start; gap: 20px;
+    }
+    .contact-box h3 {
+      font-size: 20px; font-weight: 500;
+      color: var(--text); line-height: 1.4;
+    }
+    .contact-box h3 span { color: var(--accent2); }
+    .contact-box p {
+      font-size: 14px; color: var(--muted); max-width: 420px;
+    }
+    .contact-links {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* ── Footer ──────────────────────────────────────────── */
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+    }
+    footer .container {
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-text {
+      font-family: var(--mono); font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── Responsive ──────────────────────────────────────── */
+    @media (max-width: 560px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stats .stat:last-child { grid-column: span 2; }
+      .contact-box { padding: 24px 20px; }
+      nav .nav-links { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-eyebrow::before { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────── -->
+<nav>
+  <div class="container">
+    <span class="nav-logo">
+      <span>quangvu</span>.work
+    </span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────────── -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Open to new opportunities</div>
+    <h1>
+      Quang Vu —<br/>
+      <em>Sales Ops</em> &amp; <em>Analytics</em>
+    </h1>
+    <p class="hero-sub">
+      I turn messy operational data into clean pipelines, useful dashboards,
+      and faster decisions. Based in Ho Chi Minh City.
+    </p>
+    <div class="hero-links">
+      <a href="https://linkedin.com/in/quang-vu-37ba29397" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="#contact" class="btn btn-ghost">
+        Get in touch →
+      </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">7<span>mo</span></div>
+        <div class="stat-label">Professional experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8<span>+</span></div>
+        <div class="stat-label">Client accounts managed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">CRM users onboarded</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── About ──────────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <p class="about-text">
+      I'm a recent IT graduate with hands-on experience in
+      <strong>sales operations, campaign data analysis, and AI-assisted workflow automation</strong>.
+      At Telestar, I built and owned Pipedrive CRM infrastructure used by 50+ people,
+      tracked KPIs across 8+ B2B SaaS accounts, and reduced manual data tasks through
+      n8n automation pipelines.<br/><br/>
+      I'm drawn to roles where clean data, smart tooling, and good process design
+      directly improve how teams operate — whether in Revenue Ops, Campaign Analytics,
+      or Business Analysis. Currently building depth in
+      <strong>SQL and Power BI</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- ── Experience ─────────────────────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Experience</div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-header" onclick="toggle(this)">
+          <div>
+            <div class="exp-role">Sales Operations & Campaign Analytics Specialist</div>
+            <div class="exp-company">Telestar · Ho Chi Minh City</div>
+          </div>
+          <div class="exp-period">Nov 2025 – May 2026</div>
+        </div>
+        <div class="exp-body open">
+          <div class="exp-tags">
+            <span class="tag">Campaign Reporting</span>
+            <span class="tag">CRM Design</span>
+            <span class="tag">Data Cleaning</span>
+            <span class="tag">n8n Automation</span>
+            <span class="tag">Lead Generation</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Built and maintained dashboards tracking campaign KPIs — connection rate, conversion rate, outreach productivity, reply rates — across 8+ B2B SaaS client accounts.</li>
+            <li>Designed and deployed a full Pipedrive CRM pipeline for 50+ users, including pipeline stages, custom fields, activity types, and automation rules to support outbound telesales.</li>
+            <li>Cleaned and deduplicated large prospect databases (multi-thousand rows) to maintain data accuracy and reporting consistency.</li>
+            <li>Built n8n automation workflows covering data formatting, field enrichment, and CRM activity logging — reducing manual operations time significantly.</li>
+            <li>Used Claude AI to accelerate lead research, report drafting, and operational problem-solving across daily workflows.</li>
+            <li>Ran B2B lead gen campaigns for DOMO, FastNetMon, EcloudValley, Stratova, and 1CH Corporation using LinkedIn Sales Navigator and Apollo.io.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header" onclick="toggle(this)">
+          <div>
+            <div class="exp-role">Web Developer Intern</div>
+            <div class="exp-company">CloudGo Services Vietnam · Ho Chi Minh City</div>
+          </div>
+          <div class="exp-period">Oct 2023 – Jan 2024</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-tags">
+            <span class="tag">HTML/CSS/JS</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Python</span>
+            <span class="tag">PHP</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Developed web interfaces using HTML, CSS, JavaScript, and Bootstrap for production features.</li>
+            <li>Worked with MySQL for backend data operations — building foundational database querying skills used in later analytics work.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Skills ─────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Skills & Tools</div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-card-title">Analytics & Reporting</div>
+        <ul class="skill-list">
+          <li>Excel / Google Sheets</li>
+          <li>Pivot tables & aggregation</li>
+          <li>Campaign KPI tracking</li>
+          <li>Power BI <span class="skill-wip">learning</span></li>
+          <li>SQL <span class="skill-wip">learning</span></li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title">CRM & Operations</div>
+        <ul class="skill-list">
+          <li>Pipedrive (pipeline design)</li>
+          <li>Zoho CRM</li>
+          <li>Sales workflow design</li>
+          <li>KPI dashboards</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title">AI & Automation</div>
+        <ul class="skill-list">
+          <li>n8n workflow automation</li>
+          <li>Claude AI</li>
+          <li>Prompt engineering</li>
+          <li>Process automation</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title">Lead Generation</div>
+        <ul class="skill-list">
+          <li>LinkedIn Sales Navigator</li>
+          <li>Apollo.io</li>
+          <li>ICP development</li>
+          <li>B2B prospect research</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ─────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <div class="contact-box">
+      <h3>Let's work together.<br/><span>Open to full-time roles.</span></h3>
+      <p>
+        Interested in Sales Ops, Revenue Ops, Campaign Analytics, CRM,
+        or Business Analyst roles in Ho Chi Minh City or remote.
+      </p>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/quang-vu-37ba29397" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          Connect on LinkedIn
+        </a>
+        <!-- UPDATE THIS LINK after you get your portfolio domain -->
+        <!-- <a href="mailto:vungo1502@gmail.com" class="btn btn-ghost">Send email</a> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <span class="footer-text">© 2026 Quang Vu</span>
+    <span class="footer-text">Ho Chi Minh City, Vietnam</span>
+  </div>
+</footer>
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    body.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
